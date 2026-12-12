@@ -1,1108 +1,392 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Automação de Processos e RPA para Empresas | Flow Automate</title>
-<meta name="description" content="Automatize tarefas repetitivas da sua empresa com robôs de software, inteligência artificial e análise de dados. Aumente produtividade e reduza custos com automação de processos.">
-<meta name="keywords" content="automação de processos, RPA, inteligência artificial empresas, automação tarefas repetitivas, robôs de software, automação empresarial">
-<meta name="author" content="FlowAutomate">
-<meta property="og:title" content="FlowAutomate - Automação de Processos">
-<meta property="og:description" content="Soluções de automação, RPA e tecnologia para aumentar a produtividade da sua empresa.">
-<meta property="og:image" content="preview.png">
+<title>Flow Automate — Sites, Automação e IA para Empresas | Muriaé-MG</title>
+<meta name="description" content="Tecnologia que faz sua empresa evoluir. Criamos soluções digitais para atrair clientes, vender pelo WhatsApp e automatizar tarefas. Sites, automações e inteligência artificial. Atendimento em Muriaé-MG e online.">
+<meta property="og:title" content="Flow Automate — Tecnologia que faz sua empresa evoluir">
+<meta property="og:description" content="Sites, e-commerce, landing pages, automação de processos e inteligência artificial para empresas. Muriaé-MG e online.">
 <meta property="og:url" content="https://flowautomation.com.br">
 <meta property="og:type" content="website">
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%2322d3ee'/><stop offset='100%25' stop-color='%236366f1'/></linearGradient></defs><circle cx='50' cy='50' r='40' stroke='url(%23g)' stroke-width='10' fill='none'/><polygon points='45,30 70,50 45,70' fill='url(%23g)'/></svg>">
-
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Flow Automate","url":"https://flowautomation.com.br","telephone":"+55-32-9-8487-2616","areaServed":"Muriaé-MG e online","description":"Sites, automações e inteligência artificial para empresas."}
+</script>
 <style>
-:root {
-  --bg: #050A14;
-  --surface: #0C1525;
-  --surface2: #111D30;
-  --border: rgba(255,255,255,0.07);
-  --border-accent: rgba(34,211,238,0.25);
-  --cyan: #22D3EE;
-  --cyan-dim: rgba(34,211,238,0.12);
-  --cyan-glow: rgba(34,211,238,0.06);
-  --indigo: #6366F1;
-  --indigo-dim: rgba(99,102,241,0.12);
-  --text: #F0F4FF;
-  --text-muted: #8896B3;
-  --text-faint: #3D4F6B;
-  --white: #ffffff;
-  --radius: 12px;
-  --radius-lg: 20px;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+:root{
+  --ink:#0a1128; --ink2:#101a3d; --paper:#f3efe6; --paper2:#e9e2d2;
+  --cyan:#22d3ee; --blue:#60a5fa; --indigo:#818cf8; --line:rgba(10,17,40,.16);
+  --line-l:rgba(243,239,230,.18); --wa:#1faa55;
 }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.7;
-  overflow-x: hidden;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Archivo',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--cyan);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'Archivo',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--paper);transition:background .3s,box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(10,17,40,.97);border-bottom-color:rgba(34,211,238,.35);box-shadow:0 12px 34px rgba(10,17,40,.28)}
+header.scrolled .hbar{padding-top:14px;padding-bottom:14px}
+.hbar{transition:padding .3s}
+.burger{display:none;background:none;border:1.5px solid rgba(243,239,230,.45);color:var(--paper);border-radius:10px;width:46px;height:42px;font-size:1.25rem;cursor:pointer;line-height:1}
+.hbar{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,72px)}
+.logo{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:34px}
+nav a{font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+nav a:hover{opacity:1;color:var(--cyan)}
+@media(max-width:760px){
+  .burger{display:block}
+  nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;background:rgba(10,17,40,.98);flex-direction:column;gap:0;padding:10px clamp(20px,5vw,72px) 22px;border-bottom:1px solid rgba(34,211,238,.35)}
+  nav.open{display:flex}
+  nav a{padding:15px 0;border-bottom:1px solid rgba(243,239,230,.14);font-size:.95rem}
+  header .mono{display:none}
 }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 4px; }
-
-/* ── SELECTION ── */
-::selection { background: rgba(99,102,241,0.35); color: var(--white); }
-
-/* ── TYPOGRAPHY ── */
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; }
-h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 700; }
-h3 { font-size: 1.2rem; font-weight: 600; }
-p { color: var(--text-muted); }
-
-/* ── UTILS ── */
-.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-.tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--cyan); background: var(--cyan-dim);
-  border: 1px solid var(--border-accent);
-  padding: 5px 14px; border-radius: 100px;
-  margin-bottom: 20px;
+/* hero */
+.hero{background:var(--ink);color:var(--paper);position:relative;padding:128px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:flex;align-items:center;gap:14px;color:var(--cyan);margin-bottom:28px}
+.kicker::before{content:"";width:44px;height:1px;background:var(--cyan)}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(2.5rem,5.6vw,4.9rem);line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+h1 .thin{display:block;color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+h1 .cy{color:var(--cyan)}
+.hero-sub{max-width:560px;font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.65;color:rgba(243,239,230,.78);margin-top:34px}
+.hero-sub strong{color:var(--paper)}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(31,170,85,.35)}
+.btn-ghost{border-color:rgba(243,239,230,.4);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-side{border-left:1px solid var(--line-l);padding-left:28px;padding-bottom:8px}
+.hero-side img{width:150px;height:150px;border-radius:28px;display:block;margin-bottom:24px}
+.hero-side p{font-size:.95rem;line-height:1.6;color:rgba(243,239,230,.72)}
+.hero-side .mono{color:var(--cyan);display:block;margin-bottom:10px}
+.flowlines{margin-top:70px;display:block;width:100%}
+.flowlines path{fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease forwards}
+.flowlines path:nth-child(2){animation-delay:.25s}.flowlines path:nth-child(3){animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* marquee */
+.marquee{background:var(--cyan);color:var(--ink);overflow:hidden;padding:14px 0;transform:rotate(-1.1deg) scale(1.02);margin-top:-14px;position:relative;z-index:2}
+.mtrack{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite;font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mtrack span{padding:0 22px}
+/* sections */
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-top:2px solid var(--ink);padding-top:22px;margin-bottom:56px}
+.sec-head .mono{color:#5a6480}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.02;letter-spacing:-.025em;text-transform:uppercase;max-width:760px}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+/* carousel */
+.car-tools{display:flex;gap:10px}
+.car-btn{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:1.2rem;cursor:pointer;transition:.2s}
+.car-btn:hover{background:var(--ink);color:var(--cyan)}
+.carousel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 26px;scrollbar-width:none;cursor:grab}
+.carousel::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;flex:0 0 min(520px,86vw);border:1.5px solid var(--ink);border-radius:26px;padding:38px;min-height:520px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.cy{background:var(--cyan)}
+.card .num{font-family:'Archivo',sans-serif;font-size:.8rem;letter-spacing:.14em;opacity:.65}
+.card h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.55rem,2.3vw,2rem);line-height:1.02;text-transform:uppercase;margin:64px 0 18px;letter-spacing:-.02em}
+.card p{line-height:1.65;font-size:1.02rem;opacity:.85;max-width:420px}
+.card ul{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.card.dark ul{border-color:var(--line-l)}
+.card li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:500;display:flex;justify-content:space-between}
+.card.dark li{border-color:var(--line-l)}
+.card li::after{content:"↗";opacity:.5}
+.card .go{margin-top:auto;padding-top:34px;font-weight:700;display:inline-flex;gap:10px;align-items:center}
+.card .go:hover{color:var(--wa)}
+.card .big{position:absolute;right:-18px;top:6px;font-family:'Archivo',sans-serif;font-weight:800;font-size:9rem;line-height:1;opacity:.08;pointer-events:none}
+/* manifesto */
+.manifesto{background:var(--ink);color:var(--paper)}
+.manifesto .sec-head{border-color:var(--paper)}
+.manifesto h2 em{-webkit-text-stroke-color:var(--paper)}
+.mani-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px}
+@media(max-width:900px){.mani-grid{grid-template-columns:1fr}}
+.mani-big{font-family:'Archivo',sans-serif;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:700;line-height:1.28;letter-spacing:-.01em}
+.mani-big span{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-l);border:1px solid var(--line-l)}
+.stat{background:var(--ink);padding:30px}
+.stat b{font-family:'Archivo',sans-serif;font-size:2.6rem;font-weight:800;display:block;color:var(--cyan)}
+.stat span{font-size:.9rem;color:rgba(243,239,230,.7);line-height:1.5;display:block;margin-top:6px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--ink)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{padding:34px 26px 44px;border-right:1px solid var(--line)}
+.step:last-child{border-right:none}
+.step .mono{color:#5a6480}
+.step h3{font-family:'Archivo',sans-serif;font-size:1.35rem;font-weight:700;margin:52px 0 12px;text-transform:uppercase}
+.step p{line-height:1.65;color:#3c4560;font-size:.98rem}
+/* about */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-photo{background:var(--ink2);border-radius:26px;padding:44px;color:var(--paper)}
+.about-photo img{width:100%;border-radius:18px;display:block}
+.about-photo .mono{color:var(--cyan);display:block;margin-top:26px}
+.about-photo p{margin-top:10px;line-height:1.65;color:rgba(243,239,230,.78)}
+.about-txt p{font-size:1.13rem;line-height:1.75;color:#2c3550;margin-bottom:22px;max-width:640px}
+.about-txt p strong{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tag{border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:600;font-size:.88rem}
+.tag:hover{background:var(--ink);color:var(--cyan)}
+/* final cta */
+.final{background:var(--cyan);text-align:left;padding:110px 0 90px}
+.final h2{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:1000px}
+.final h2 em{-webkit-text-stroke-color:var(--ink)}
+.final p{margin:28px 0 40px;font-size:1.15rem;max-width:560px;line-height:1.65}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,17,40,.3)}
+footer{background:var(--ink);color:var(--paper);padding:64px 0 34px}
+.foot-big{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,8.6vw,7.6rem);line-height:.95;letter-spacing:-.03em}
+.foot-big span{color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+.foot-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line-l);margin-top:48px;padding-top:26px;font-size:.9rem;color:rgba(243,239,230,.68)}
+/* floating */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--wa);color:#fff;border-radius:999px;padding:16px 24px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 16px 40px rgba(10,17,40,.32);transition:.25s}
+.wa-float:hover{transform:translateY(-3px)}
+.chat-btn{position:fixed;left:22px;bottom:22px;z-index:60;background:var(--ink);color:var(--paper);border:1.5px solid var(--cyan);border-radius:999px;padding:16px 24px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;box-shadow:0 16px 40px rgba(10,17,40,.32)}
+.chat-btn:hover{color:var(--cyan)}
+.chat{position:fixed;left:22px;bottom:92px;z-index:61;width:min(390px,calc(100vw - 44px));background:#fff;border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(10,17,40,.35);display:none}
+.chat.open{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.chat-head{background:var(--ink);color:var(--paper);padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.chat-head b{font-family:'Archivo',sans-serif}
+.chat-head small{display:block;color:var(--cyan);font-family:'Archivo',sans-serif;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.chat-x{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.chat-body{height:340px;overflow-y:auto;padding:20px;background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:13px 16px;border-radius:18px;line-height:1.55;font-size:.94rem}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--ink);color:var(--paper);border-bottom-right-radius:4px;align-self:flex-end}
+.msg a{color:var(--wa);font-weight:700;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;background:#fff;border-top:1px solid var(--line)}
+.chip{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 15px;font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
+.chip:hover{background:var(--cyan)}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .hero{padding-top:112px}
+  .hero-side{border-left:none;padding-left:0}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+  .sec-head{flex-wrap:wrap;margin-bottom:38px}
+  .card{padding:28px 24px;min-height:480px}
+  .card h3{margin-top:42px}
+  .stats{grid-template-columns:1fr}
+  .about-photo{padding:30px 24px}
+  .wa-float{right:14px;bottom:14px;padding:14px 18px;font-size:.9rem}
+  .chat-btn{left:14px;bottom:14px;padding:14px 18px;font-size:.9rem}
+  .chat{left:14px;bottom:78px;width:calc(100vw - 28px)}
+  .chat-body{height:min(340px,52vh)}
+  .marquee{transform:rotate(-1.1deg) scale(1.06)}
+  .foot-row{flex-direction:column;gap:10px}
 }
-.tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  border-bottom: 1px solid transparent;
-  transition: background .4s, border-color .4s, backdrop-filter .4s;
+@media(max-width:380px){
+  h1{font-size:2.25rem}
+  .logo{font-size:1rem}
+  .wa-float{padding:13px 15px}
+  .chat-btn{padding:13px 15px}
 }
-nav.scrolled {
-  background: rgba(5,10,20,0.85);
-  backdrop-filter: blur(20px);
-  border-color: var(--border);
-}
-.nav-inner {
-  max-width: 1100px; margin: 0 auto; padding: 0 24px;
-  height: 70px; display: flex; align-items: center; justify-content: space-between;
-}
-.nav-logo {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
-  color: var(--white); text-decoration: none;
-}
-.logo-mark {
-  width: 34px; height: 34px; position: relative;
-}
-.logo-mark svg { animation: spin 12s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.nav-links { display: flex; gap: 32px; list-style: none; }
-.nav-links a {
-  font-size: 14px; font-weight: 500; color: var(--text-muted);
-  text-decoration: none; transition: color .2s;
-}
-.nav-links a:hover { color: var(--white); }
-.nav-cta {
-  font-size: 14px; font-weight: 600; padding: 9px 22px;
-  background: transparent; border: 1px solid var(--border-accent);
-  color: var(--cyan); border-radius: var(--radius);
-  text-decoration: none; transition: background .2s, color .2s;
-}
-.nav-cta:hover { background: var(--cyan-dim); }
-
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; padding: 4px; }
-.hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh; display: flex; align-items: center;
-  position: relative; overflow: hidden;
-  padding: 120px 0 80px;
-}
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(99,102,241,.18), transparent),
-    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(34,211,238,.12), transparent),
-    var(--bg);
-}
-.hero-grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
-}
-.hero-inner {
-  position: relative; z-index: 2;
-  max-width: 1100px; margin: 0 auto; padding: 0 24px;
-  text-align: center;
-}
-.hero h1 {
-  margin-bottom: 24px;
-  animation: fadeUp .9s both;
-}
-.hero h1 em {
-  font-style: normal;
-  background: linear-gradient(135deg, var(--indigo), var(--cyan));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.hero p.lead {
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  color: var(--text-muted);
-  max-width: 600px; margin: 0 auto 40px;
-  animation: fadeUp .9s .15s both;
-}
-.hero-actions {
-  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-  animation: fadeUp .9s .3s both;
-}
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 14px 32px; border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--indigo), #4F46E5);
-  color: var(--white); font-weight: 600; font-size: 15px;
-  text-decoration: none; border: none; cursor: pointer;
-  transition: opacity .2s, transform .2s;
-  box-shadow: 0 0 40px rgba(99,102,241,.35);
-}
-.btn-primary:hover { opacity: .88; transform: translateY(-2px); }
-.btn-outline {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 14px 32px; border-radius: var(--radius);
-  background: transparent; border: 1px solid var(--border-accent);
-  color: var(--cyan); font-weight: 600; font-size: 15px;
-  text-decoration: none; cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-.btn-outline:hover { background: var(--cyan-dim); transform: translateY(-2px); }
-
-.scroll-hint {
-  margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px;
-  color: var(--text-faint); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
-  animation: fadeIn 1.5s 1s both;
-  cursor: pointer;
-}
-.scroll-hint-line {
-  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--text-faint), transparent);
-  animation: lineGrow 2s infinite;
-}
-@keyframes lineGrow { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.4)} }
-
-/* ── SECTIONS COMMON ── */
-section { scroll-margin-top: 90px; }
-.section-pad { padding: 100px 0; }
-.section-pad-sm { padding: 70px 0; }
-.section-header { margin-bottom: 60px; }
-.section-header.center { text-align: center; }
-.section-header h2 { color: var(--white); margin-bottom: 14px; }
-.section-header p { font-size: 1.05rem; max-width: 560px; }
-.section-header.center p { margin: 0 auto; }
-
-/* ── DIVIDER ── */
-.divider {
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--border-accent), transparent);
-}
-
-/* ── SERVICES ── */
-.services-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px;
-  background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.service-card {
-  background: var(--surface); padding: 40px 36px;
-  position: relative; transition: background .3s;
-  display: flex; flex-direction: column; gap: 16px;
-}
-.service-card::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, var(--indigo-dim), transparent);
-  opacity: 0; transition: opacity .3s;
-}
-.service-card:hover { background: var(--surface2); }
-.service-card:hover::after { opacity: 1; }
-.service-icon {
-  width: 52px; height: 52px; border-radius: var(--radius);
-  background: var(--indigo-dim); border: 1px solid rgba(99,102,241,.2);
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.service-icon svg { width: 26px; height: 26px; stroke: var(--indigo); fill: none; stroke-width: 1.5; }
-.service-card h3 { color: var(--white); font-size: 1.1rem; }
-.service-card p { font-size: .95rem; text-align: justify; }
-.service-number {
-  position: absolute; top: 28px; right: 28px;
-  font-family: var(--font-display); font-size: 3rem; font-weight: 800;
-  color: var(--text-faint); line-height: 1; pointer-events: none;
-}
-
-/* ── STATS STRIP ── */
-.stats-strip {
-  background: var(--surface);
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-}
-.stats-inner {
-  max-width: 1100px; margin: 0 auto; padding: 0 24px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0;
-}
-.stat-item {
-  padding: 48px 36px; text-align: center; border-right: 1px solid var(--border);
-}
-.stat-item:last-child { border-right: none; }
-.stat-number {
-  font-family: var(--font-display); font-size: 2.6rem; font-weight: 800;
-  color: var(--white); display: block; line-height: 1;
-  background: linear-gradient(135deg, var(--white), var(--cyan));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-.stat-label { font-size: .88rem; color: var(--text-muted); margin-top: 8px; display: block; }
-
-/* ── VIDEO / AUTOMATIONS ── */
-.auto-section { background: var(--surface); }
-.videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
-.video-card-wrapper { display: flex; flex-direction: column; gap: 16px; }
-.video-caption-top { font-size: .9rem; color: var(--text-muted); }
-.video-caption-top strong { color: var(--white); }
-.video-caption-bottom { font-size: .85rem; color: var(--text-faint); line-height: 1.6; }
-
-.video-thumb {
-  position: relative; cursor: pointer; border-radius: var(--radius);
-  overflow: hidden; border: 1px solid var(--border);
-  transition: border-color .3s;
-}
-.video-thumb:hover { border-color: var(--border-accent); }
-.video-thumb video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: brightness(.75); }
-.video-thumb:hover video { filter: brightness(.6); }
-.play-btn {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-}
-.play-circle {
-  width: 64px; height: 64px; border-radius: 50%;
-  background: rgba(5,10,20,.7); border: 1.5px solid rgba(255,255,255,.3);
-  display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(8px); transition: transform .2s, border-color .2s;
-}
-.video-thumb:hover .play-circle { transform: scale(1.08); border-color: var(--cyan); }
-.play-circle svg { width: 22px; height: 22px; fill: white; margin-left: 3px; }
-
-/* ── ABOUT ── */
-.about-section { position: relative; overflow: hidden; }
-.about-glow {
-  position: absolute; width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(99,102,241,.08), transparent 70%);
-  right: -100px; top: 50%; transform: translateY(-50%); pointer-events: none;
-}
-.about-content { max-width: 760px; }
-.about-content p { font-size: 1.05rem; line-height: 1.9; margin-bottom: 20px; text-align: justify; }
-.about-content p:last-child { margin-bottom: 0; }
-.tech-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-.tech-pill {
-  padding: 6px 16px; border-radius: 100px;
-  background: var(--surface2); border: 1px solid var(--border);
-  font-size: 13px; font-weight: 500; color: var(--text-muted);
-  transition: border-color .2s, color .2s;
-}
-.tech-pill:hover { border-color: var(--border-accent); color: var(--cyan); }
-
-/* ── SEGMENTS (carousel) ── */
-.segments-section { background: var(--surface); }
-.carousel-wrap { position: relative; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--border); }
-.carousel-track { display: flex; transition: transform .55s cubic-bezier(.4,0,.2,1); }
-.slide {
-  min-width: 100%; display: grid;
-  grid-template-columns: 1fr 1fr; align-items: center; gap: 0;
-}
-.slide-img {
-  height: 380px; overflow: hidden;
-}
-.slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.55) saturate(.8); }
-.slide-text { padding: 60px 56px; }
-.slide-text h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--white); margin-bottom: 16px; }
-.slide-text p { font-size: .97rem; line-height: 1.8; text-align: justify; }
-.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; }
-.carousel-btn {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--border-accent); background: transparent;
-  color: var(--cyan); cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: background .2s;
-}
-.carousel-btn:hover { background: var(--cyan-dim); }
-.carousel-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-.carousel-dots { display: flex; gap: 8px; }
-.dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--text-faint);
-  cursor: pointer; transition: background .3s, transform .3s;
-}
-.dot.active { background: var(--cyan); transform: scale(1.3); }
-
-/* ── AUTOMATION ANALYZER ── */
-.analyzer-section { position: relative; overflow: hidden; }
-.analyzer-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(99,102,241,.06), transparent);
-}
-.analyzer-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 52px;
-  max-width: 720px; margin: 0 auto;
-}
-.analyzer-card textarea, .analyzer-card input {
-  width: 100%; background: var(--bg); border: 1px solid var(--border);
-  color: var(--text); border-radius: var(--radius);
-  padding: 14px 18px; font-family: var(--font-body); font-size: 15px; outline: none;
-  transition: border-color .2s; resize: vertical;
-}
-.analyzer-card textarea:focus, .analyzer-card input:focus { border-color: var(--border-accent); }
-.analyzer-card textarea::placeholder, .analyzer-card input::placeholder { color: var(--text-faint); }
-.field-group { margin-bottom: 16px; }
-.field-label { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; }
-.inputs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.result-box { margin-top: 24px; padding: 20px; border-radius: var(--radius); background: var(--indigo-dim); border: 1px solid rgba(99,102,241,.2); display: none; }
-.result-box p { color: var(--text); font-size: .97rem; line-height: 1.7; }
-
-/* ── SIMULATOR ── */
-.sim-section { background: var(--surface); }
-.sim-card {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 52px;
-  max-width: 700px; margin: 0 auto;
-}
-.sim-result {
-  margin-top: 32px; text-align: center; display: none;
-  border-top: 1px solid var(--border); padding-top: 32px;
-}
-.sim-number {
-  font-family: var(--font-display); font-weight: 800; font-size: 3rem;
-  background: linear-gradient(135deg, #4ADE80, var(--cyan));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  display: block; margin-bottom: 8px;
-}
-.sim-sublabel { font-size: .9rem; color: var(--text-muted); }
-.sim-cta { margin-top: 24px; }
-.bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; margin-top: 24px; }
-.bar-chart .bar { flex: 1; background: linear-gradient(to top, var(--indigo), var(--cyan)); border-radius: 4px 4px 0 0; opacity: 0; transition: height .6s, opacity .4s; }
-
-/* ── CONTACT ── */
-.contact-section {
-  background:
-    radial-gradient(ellipse 70% 80% at 50% 100%, rgba(99,102,241,.14), transparent),
-    var(--bg);
-  text-align: center;
-}
-.contact-section h2 { color: var(--white); margin-bottom: 16px; }
-.contact-section > .container > p { margin-bottom: 40px; font-size: 1.05rem; }
-.contact-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-.btn-whatsapp {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 14px 28px; border-radius: var(--radius);
-  background: #25D366; color: white; font-weight: 600; font-size: 15px;
-  text-decoration: none; transition: opacity .2s, transform .2s;
-}
-.btn-whatsapp:hover { opacity: .88; transform: translateY(-2px); }
-.btn-linkedin {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 14px 28px; border-radius: var(--radius);
-  background: #0A66C2; color: white; font-weight: 600; font-size: 15px;
-  text-decoration: none; transition: opacity .2s, transform .2s;
-}
-.btn-linkedin:hover { opacity: .88; transform: translateY(-2px); }
-.btn-whatsapp svg, .btn-linkedin svg { width: 18px; height: 18px; }
-
-/* ── FOOTER ── */
-footer {
-  text-align: center; padding: 32px 24px;
-  border-top: 1px solid var(--border);
-  color: var(--text-faint); font-size: 13px;
-}
-
-/* ── MODAL ── */
-.modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,.7);
-  backdrop-filter: blur(6px); display: none;
-  align-items: center; justify-content: center; z-index: 999; padding: 24px;
-}
-.modal-box {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 40px; width: 100%; max-width: 520px;
-  animation: modalIn .3s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes modalIn { from{opacity:0;transform:translateY(20px) scale(.97)} to{opacity:1;transform:none} }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.modal-header h3 { font-family: var(--font-display); color: var(--white); font-size: 1.1rem; }
-.modal-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 20px; line-height: 1; padding: 4px; }
-.modal-close:hover { color: var(--white); }
-.ai-dots { display: flex; gap: 6px; justify-content: center; margin: 24px 0; }
-.ai-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); animation: dotBounce 1.2s infinite; }
-.ai-dots span:nth-child(2){animation-delay:.2s} .ai-dots span:nth-child(3){animation-delay:.4s}
-@keyframes dotBounce { 0%,80%,100%{transform:scale(0)} 40%{transform:scale(1)} }
-.progress-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin: 16px 0; }
-.progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--indigo), var(--cyan)); animation: progressFill 2s linear forwards; }
-@keyframes progressFill { to{width:100%} }
-
-/* ── VIDEO MODAL ── */
-.video-modal {
-  position: fixed; inset: 0; background: rgba(0,0,0,.88);
-  display: none; align-items: center; justify-content: center;
-  z-index: 9999; padding: 24px;
-}
-.video-modal-inner { position: relative; max-width: 900px; width: 100%; }
-.video-modal video { width: 100%; border-radius: var(--radius); display: block; }
-.video-close {
-  position: absolute; top: -44px; right: 0;
-  background: none; border: none; color: white; font-size: 26px; cursor: pointer; line-height: 1;
-}
-
-/* ── SCROLL TOP ── */
-#topBtn {
-  position: fixed; bottom: 28px; right: 28px;
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--surface2); border: 1px solid var(--border-accent);
-  color: var(--cyan); display: none; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 18px; z-index: 50;
-  transition: background .2s, transform .2s;
-}
-#topBtn:hover { background: var(--cyan-dim); transform: translateY(-2px); }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
-@keyframes fadeIn { from{opacity:0} to{opacity:1} }
-.reveal {
-  opacity: 0; transform: translateY(32px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-.reveal.in { opacity: 1; transform: none; }
-.reveal-delay-1 { transition-delay: .1s; }
-.reveal-delay-2 { transition-delay: .2s; }
-
-/* ── MOBILE MENU DEFAULT (hidden on desktop) ── */
-.mobile-menu { display: none; }
-
-/* ── RESPONSIVE ── */
-@media(max-width: 900px) {
-  .slide { grid-template-columns: 1fr; }
-  .slide-img { height: 220px; }
-  .slide-text { padding: 36px 30px; }
-  .slide-text h3 { font-size: 1.3rem; }
-  .nav-links, .nav-cta { display: none; }
-  .hamburger { display: flex; }
-  .mobile-menu {
-    position: absolute; top: 70px; left: 0; right: 0;
-    background: rgba(5,10,20,0.97); backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    padding: 8px 24px 20px; z-index: 200;
-    display: none; flex-direction: column; gap: 0;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { color: var(--text-muted); text-decoration: none; font-size: 1rem; padding: 14px 0; border-bottom: 1px solid var(--border); display: block; transition: color .2s; }
-  .mobile-menu a:last-child { border-bottom: none; }
-  .mobile-menu a:hover { color: var(--cyan); }
-}
-@media(max-width: 600px) {
-  .stats-inner { grid-template-columns: 1fr 1fr; }
-  .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 32px 20px; }
-  .analyzer-card, .sim-card { padding: 28px 20px; }
-  .inputs-row { grid-template-columns: 1fr; }
-  .services-grid { grid-template-columns: 1fr; }
-  .hero-actions { flex-direction: column; align-items: center; }
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<!-- ─── SVG ICONS SPRITE ─── -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="ic-whatsapp" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.3-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.2.2-.4.1-.2-.1-.9-.3-1.7-1.1-.6-.5-1.1-1.2-1.2-1.4-.1-.2 0-.3.1-.4.1-.1.2-.3.3-.4.1-.1.1-.2.2-.3.1-.1 0-.2 0-.3s-.5-1.3-.7-1.8c-.2-.4-.3-.4-.5-.4h-.4c-.1 0-.3.1-.4.2-.1.1-.6.6-.6 1.5s.6 1.7.7 1.8c.1.1 1.2 1.9 2.9 2.6.4.2.8.3 1.1.4.5.2.9.2 1.2.1.4-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.1-.4-.2z"/>
-  </symbol>
-  <symbol id="ic-linkedin" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20.4 20.4h-3.6v-5.5c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9v5.6H9V9h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.3 2.4 4.3 5.4v6.3zM5.3 7.4c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.8v20.4C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.8C24 .8 23.2 0 22.2 0z"/>
-  </symbol>
-  <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M5 12h14M12 5l7 7-7 7"/>
-  </symbol>
-</svg>
+<header><div class="hbar">
+  <a class="logo" href="#">Flow<span> Automate</span></a>
+  <nav id="mainNav"><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <a class="mono" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flow%20Automate%20e%20quero%20uma%20proposta." target="_blank" rel="noopener">WhatsApp ↗</a>
+</div></header>
 
-<!-- ─── NAV ─── -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">
-      <div class="logo-mark">
-        <svg width="34" height="34" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="40" stroke="#6366F1" stroke-width="8" fill="none"/>
-          <polygon points="45,30 70,50 45,70" fill="#22D3EE"/>
-        </svg>
+<div class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker mono">Muriaé-MG · Atendimento online</div>
+      <h1>Tecnologia<span class="thin">que faz sua</span>empresa <span class="cy">evoluir</span></h1>
+      <p class="hero-sub">Criamos soluções digitais para <strong>atrair clientes, vender pelo WhatsApp e automatizar tarefas</strong>. Sites, automações e inteligência artificial — sem complicação e sem promessa vazia.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flow%20Automate%20e%20quero%20uma%20proposta." target="_blank" rel="noopener">Pedir uma proposta →</a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
       </div>
-      FlowAutomate
-    </a>
-    <ul class="nav-links">
-      <li><a href="#servicos">Soluções</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#automacao">Automações</a></li>
-      <li><a href="#simulador">Simular</a></li>
-    </ul>
-    <a href="https://wa.me/5532984625542" target="_blank" class="nav-cta">Fale conosco</a>
-    <button class="hamburger" id="menuBtn" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    </div>
+    <aside class="hero-side">
+      <svg viewBox="0 0 320 190" style="width:190px;max-width:100%;display:block;margin-bottom:24px" aria-label="Flow Automate"><path d="M18 42 C110 92 210 18 292 52" fill="none" stroke="#22d3ee" stroke-width="13" stroke-linecap="round"/><path d="M18 92 C110 140 210 66 292 100" fill="none" stroke="#60a5fa" stroke-width="13" stroke-linecap="round"/><path d="M18 142 C110 188 210 114 292 148" fill="none" stroke="#818cf8" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="42" r="14" fill="#22d3ee"/><circle cx="18" cy="92" r="14" fill="#60a5fa"/><circle cx="18" cy="142" r="14" fill="#818cf8"/></svg>
+      <span class="mono">Flow Automate</span>
+      <p>Estúdio de tecnologia de Muriaé. Experiência de 7 anos em instituição financeira, com processos, automação e dados aplicados a empresas reais.</p>
+    </aside>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#servicos" onclick="closeMobileMenu()">Soluções</a>
-    <a href="#sobre" onclick="closeMobileMenu()">Sobre</a>
-    <a href="#automacao" onclick="closeMobileMenu()">Automações</a>
-    <a href="#simulador" onclick="closeMobileMenu()">Simular</a>
-    <a href="https://wa.me/5532984625542" target="_blank" onclick="closeMobileMenu()">Fale conosco</a>
-  </div>
-</nav>
+  <svg class="flowlines" viewBox="0 0 1200 190" aria-hidden="true">
+    <path d="M0,60 C300,150 700,10 1200,80" stroke="#22d3ee" stroke-width="7"/>
+    <path d="M0,105 C320,185 720,45 1200,120" stroke="#60a5fa" stroke-width="7"/>
+    <path d="M0,150 C340,215 740,85 1200,160" stroke="#818cf8" stroke-width="7"/>
+  </svg>
+</div></div>
 
-<!-- ─── HERO ─── -->
-<section class="hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <canvas id="particles" style="position:absolute;inset:0;pointer-events:none;z-index:1"></canvas>
-  <div class="hero-inner" style="z-index:2">
-    <div class="tag"><span class="tag-dot"></span>RPA + Inteligência Artificial</div>
-    <h1>Automatize tarefas da sua empresa com <em>RPA + IA</em></h1>
-    <p class="lead">Reduza custos operacionais, elimine tarefas repetitivas e transforme dados em decisões estratégicas por meio de automação inteligente.</p>
-    <div class="hero-actions">
-      <a href="#servicos" class="btn-primary">
-        Conhecer soluções
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#simulador" class="btn-outline">Simular economia</a>
-    </div>
-    <div class="scroll-hint" onclick="scrollNext()">
-      <div class="scroll-hint-line"></div>
-      Explorar
-    </div>
-  </div>
-</section>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
 
-<!-- ─── STATS STRIP ─── -->
-<div class="stats-strip reveal">
-  <div class="stats-inner">
-    <div class="stat-item">
-      <span class="stat-number">120h</span>
-      <span class="stat-label">economizadas por mês em média</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">-70%</span>
-      <span class="stat-label">redução em tarefas operacionais</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">24/7</span>
-      <span class="stat-label">robôs operando sem parar</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-number">6+</span>
-      <span class="stat-label">segmentos atendidos</span>
+<section id="servicos"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="mono">01 — Catálogo</span><h2>O que fazemos <em>por você</em></h2></div>
+  <div class="car-tools"><button class="car-btn" id="prev" aria-label="Anterior">←</button><button class="car-btn" id="next" aria-label="Próximo">→</button></div></div>
+
+  <div class="carousel" id="carousel">
+    <article class="card dark"><span class="big">01</span><span class="num">01 / PRESENÇA DIGITAL</span>
+      <h3>Sites, e-commerce e landing pages</h3>
+      <p>Rápidos, profissionais e pensados para uma coisa: transformar visita em cliente. Sua empresa encontrada no Google e recebendo pedidos direto no WhatsApp.</p>
+      <ul><li>Site institucional</li><li>Loja virtual</li><li>Landing page de vendas</li><li>Integração com WhatsApp</li></ul>
+      <a class="go" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Quero%20um%20site%20para%20minha%20empresa." target="_blank" rel="noopener">Quero um site →</a></article>
+
+    <article class="card"><span class="big">02</span><span class="num">02 / AUTOMAÇÃO</span>
+      <h3>Automação de processos</h3>
+      <p>Tarefas repetitivas rodando sozinhas: planilhas, relatórios, documentos, cadastros e integrações entre sistemas. Menos trabalho manual, menos erro, mais tempo para vender.</p>
+      <ul><li>Python e RPA</li><li>Relatórios automáticos</li><li>Integração de sistemas</li><li>Processos e BPM</li></ul>
+      <a class="go" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Quero%20automatizar%20um%20processo%20da%20minha%20empresa." target="_blank" rel="noopener">Automatizar minha empresa →</a></article>
+
+    <article class="card cy"><span class="big">03</span><span class="num">03 / INTELIGÊNCIA ARTIFICIAL</span>
+      <h3>IA e chatbots</h3>
+      <p>Atendimento que responde na hora, qualifica o cliente e organiza as informações para você. IA aplicada à realidade da sua empresa, sem complicação.</p>
+      <ul><li>Chatbot no WhatsApp</li><li>Atendimento inteligente</li><li>Organização de leads</li><li>Apoio à decisão</li></ul>
+      <a class="go" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Quero%20IA%20e%20chatbot%20na%20minha%20empresa." target="_blank" rel="noopener">Quero IA na empresa →</a></article>
+
+    <article class="card dark"><span class="big">04</span><span class="num">04 / DADOS</span>
+      <h3>Dados que viram decisão</h3>
+      <p>Informação espalhada em planilha não decide nada. Organizamos seus dados em indicadores claros para você enxergar a empresa e agir com segurança.</p>
+      <ul><li>Dashboards</li><li>Indicadores de vendas</li><li>Análise de dados</li><li>Relatórios gerenciais</li></ul>
+      <a class="go" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Quero%20organizar%20os%20dados%20da%20minha%20empresa." target="_blank" rel="noopener">Organizar meus dados →</a></article>
+  </div>
+  <span class="mono" style="color:#5a6480">Arraste para o lado →</span>
+</div></section>
+
+<section class="manifesto"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="mono" style="color:var(--cyan)">02 — Por que a Flow</span><h2>Não é só um site. <em>É a empresa andando.</em></h2></div></div>
+  <div class="mani-grid">
+    <p class="mani-big reveal">A maioria das empresas não perde cliente por falta de produto. Perde porque <span>não é encontrada</span>, demora para responder e gasta o dia em <span>tarefa repetitiva</span>. Nós resolvemos os três.</p>
+    <div class="stats reveal">
+      <div class="stat"><b>7 anos</b><span>de experiência em tecnologia no setor financeiro</span></div>
+      <div class="stat"><b>3 frentes</b><span>presença digital, automação e inteligência artificial</span></div>
+      <div class="stat"><b>Muriaé</b><span>atendimento local, com a mesma qualidade do online</span></div>
+      <div class="stat"><b>Direto</b><span>você fala com quem entende e executa, sem intermediário</span></div>
     </div>
   </div>
+</div></section>
+
+<section id="processo"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="mono">03 — Processo</span><h2>Transparente, <em>do início ao ar</em></h2></div></div>
+  <div class="steps reveal">
+    <div class="step"><span class="mono">Passo 01</span><h3>Entender</h3><p>Você conta o que precisa. Nós analisamos sua empresa, seu Instagram e sua presença no Google antes de propor qualquer coisa.</p></div>
+    <div class="step"><span class="mono">Passo 02</span><h3>Propor</h3><p>Proposta sob medida, com escopo, prazo e investimento claros. Sem surpresa e sem empurrar o que você não precisa.</p></div>
+    <div class="step"><span class="mono">Passo 03</span><h3>Construir</h3><p>Desenvolvemos a solução e validamos com você em cada etapa importante. Você acompanha, opina e aprova.</p></div>
+    <div class="step"><span class="mono">Passo 04</span><h3>Colocar no ar</h3><p>Publicamos, testamos no celular e deixamos tudo funcionando, com suporte para você não ficar sozinho depois.</p></div>
+  </div>
+</div></section>
+
+<section id="sobre" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><div><span class="mono">04 — Experiência</span><h2>Experiência que <em>sustenta a entrega</em></h2></div></div>
+  <div class="about-grid">
+    <div class="about-photo reveal"><svg viewBox="0 0 320 190" style="width:190px;max-width:100%;display:block;margin-bottom:24px" aria-label="Flow Automate"><path d="M18 42 C110 92 210 18 292 52" fill="none" stroke="#22d3ee" stroke-width="13" stroke-linecap="round"/><path d="M18 92 C110 140 210 66 292 100" fill="none" stroke="#60a5fa" stroke-width="13" stroke-linecap="round"/><path d="M18 142 C110 188 210 114 292 148" fill="none" stroke="#818cf8" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="42" r="14" fill="#22d3ee"/><circle cx="18" cy="92" r="14" fill="#60a5fa"/><circle cx="18" cy="142" r="14" fill="#818cf8"/></svg>
+      <span class="mono">Flow Automate · Muriaé-MG</span>
+      <p>Tecnologia que faz sua empresa evoluir. Atendimento em Muriaé-MG e online.</p></div>
+    <div class="about-txt reveal">
+      <p>Somos um estúdio de tecnologia fundado por profissional com com <strong>7 anos de experiência em instituição financeira</strong>, trabalhando com processos, BPM, automação em Python e dados — ambientes onde erro custa caro e sistema precisa funcionar.</p>
+      <p>A <strong>Flow Automate</strong> nasceu para levar esse mesmo padrão para lojas, comércios e empresas que querem ser encontradas, vender pelo WhatsApp e parar de perder tempo com tarefa repetitiva.</p>
+      <p>Aqui você não fala com vendedor nem com robô de agência. <strong>Você fala direto com quem analisa, propõe e executa.</strong></p>
+      <div class="tags"><span class="tag">Processos e BPM</span><span class="tag">Python</span><span class="tag">Automação</span><span class="tag">Dados</span><span class="tag">Inteligência Artificial</span><span class="tag">Sites e e-commerce</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="final" id="contato"><div class="wrap">
+  <span class="mono">05 — Vamos conversar</span>
+  <h2 style="margin-top:20px">Sua empresa <em>pronta</em> para evoluir?</h2>
+  <p>Me conta o que você precisa hoje: um site, vender pelo WhatsApp ou automatizar uma tarefa. Eu analiso e te passo uma proposta sob medida.</p>
+  <a class="btn btn-ink" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flow%20Automate%20e%20quero%20uma%20proposta." target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap"><div><div class="logo" style="font-size:1.4rem">Flow<span> Automate</span></div><p style="margin-top:14px;color:rgba(243,239,230,.68);max-width:380px;line-height:1.6">Tecnologia que faz sua empresa evoluir. Sites, automações e inteligência artificial.</p></div><div style="line-height:2;color:rgba(243,239,230,.78)"><a href="#servicos">Serviços</a><br><a href="#processo">Processo</a><br><a href="#contato">Contato</a></div></div>
+  <div class="foot-row">
+    <span>© <span id="year"></span> Flow Automate · Muriaé-MG e online</span>
+    <span>flowautomation.com.br</span>
+    <a href="https://wa.me/5532984872616" target="_blank" rel="noopener">WhatsApp: (32) 9 8487-2616</a>
+  </div>
+</div></footer>
+
+<button class="chat-btn" id="chatBtn" aria-label="Abrir assistente">💬 Pergunte aqui</button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistente Flow Automate">
+  <div class="chat-head"><div><b>Flow Automate</b><small>Assistente · responde na hora</small></div><button class="chat-x" id="chatX" aria-label="Fechar">×</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chips"></div>
 </div>
-
-<!-- ─── SERVICES ─── -->
-<section id="servicos" class="section-pad">
-  <div class="container">
-    <div class="section-header center reveal">
-      <div class="tag"><span class="tag-dot"></span>Nossas Soluções</div>
-      <h2>O que fazemos pela sua empresa</h2>
-      <p>Soluções sob medida para automatizar, analisar e escalar operações com tecnologia de ponta.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-number">01</div>
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m6 8 3 3 3-3 3 3"/></svg>
-        </div>
-        <h3>Automação de Processos (RPA)</h3>
-        <p>Desenvolvemos robôs capazes de executar tarefas repetitivas em sistemas, sites, planilhas entre outras plataformas, reduzindo o tempo da sua equipe gasto em atividades operacionais.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-number">02</div>
-        <div class="service-icon" style="background:var(--cyan-dim);border-color:rgba(34,211,238,.2)">
-          <svg viewBox="0 0 24 24" style="stroke:var(--cyan)"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-        </div>
-        <h3>Agentes de Inteligência Artificial</h3>
-        <p>Implementamos agentes inteligentes que analisam informações, executam ações automáticas e auxiliam equipes em tarefas operacionais e tomadas de decisão em todos os níveis da organização.</p>
-      </div>
-      <div class="service-card reveal reveal-delay-2">
-        <div class="service-number">03</div>
-        <div class="service-icon" style="background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.15)">
-          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
-        <h3>Dashboards e Análise de Dados</h3>
-        <p>Transformamos dados e informações perdidos na sua empresa, em dashboards interativos e indicadores estratégicos para gestão e tomada de decisão, otimizando crescimento e alavancando resultados.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ─── AUTOMATIONS ─── -->
-<section id="automacao" class="section-pad auto-section">
-  <div class="container">
-    <div class="section-header center reveal">
-      <div class="tag"><span class="tag-dot"></span>Automações reais</div>
-      <h2>Robôs em execução real</h2>
-      <p>Veja exemplos de automações que desenvolvemos e que já estão em operação.</p>
-    </div>
-    <div class="videos-grid">
-      <div class="video-card-wrapper reveal">
-        <p class="video-caption-top"><strong>RPA processando Notas Fiscais automaticamente</strong></p>
-        <div class="video-thumb" onclick="openVideo('rpa_nf.mp4')">
-          <video muted playsinline preload="metadata">
-            <source src="rpa_nf.mp4" type="video/mp4">
-          </video>
-          <div class="play-btn">
-            <div class="play-circle">
-              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-          </div>
-        </div>
-        <p class="video-caption-bottom">Extração de dados, preenchimento de planilhas, geração de relatórios automáticos e envio de mensagens instantâneas.</p>
-      </div>
-      <div class="video-card-wrapper reveal reveal-delay-1">
-        <p class="video-caption-top"><strong>Robô enviando emails com dados processados</strong></p>
-        <div class="video-thumb" onclick="openVideo('rpa_email.mp4')">
-          <video muted playsinline preload="metadata">
-            <source src="rpa_email.mp4" type="video/mp4">
-          </video>
-          <div class="play-btn">
-            <div class="play-circle">
-              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-          </div>
-        </div>
-        <p class="video-caption-bottom">Leitura de documentos PDF, processamento de dados, geração de emails personalizados e envio automático.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── ABOUT ─── -->
-<section id="sobre" class="section-pad about-section">
-  <div class="about-glow"></div>
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="tag"><span class="tag-dot"></span>Quem somos</div>
-      <h2>Tecnologia com propósito</h2>
-    </div>
-    <div class="about-content reveal">
-      <p>Somos uma equipe de tecnologia localizada em Muriaé, Minas Gerais, com sólida experiência no desenvolvimento de soluções de automação de processos, inteligência artificial e análise de dados para empresas.</p>
-      <p>Nossa missão é identificar tarefas repetitivas e processos operacionais que podem ser automatizados, desenvolvendo robôs de software, agentes inteligentes e dashboards estratégicos que aumentam a produtividade e reduzem custos.</p>
-      <p>Utilizamos algumas das ferramentas e linguagens de programação mais modernas e consolidadas do mercado, como Python, JavaScript e frameworks voltados para automação e integração de sistemas. Também aplicamos tecnologias de RPA (Robotic Process Automation), APIs, integração de dados e plataformas de business intelligence, permitindo criar soluções robustas, escaláveis e seguras, adaptadas à realidade de cada empresa. Nosso foco é utilizar a tecnologia certa para transformar tarefas manuais em processos automatizados e inteligentes.</p>
-      <div class="tech-pills">
-        <span class="tech-pill">Python</span>
-        <span class="tech-pill">JavaScript</span>
-        <span class="tech-pill">RPA</span>
-        <span class="tech-pill">Power BI</span>
-        <span class="tech-pill">APIs</span>
-        <span class="tech-pill">Machine Learning</span>
-        <span class="tech-pill">BPMN</span>
-        <span class="tech-pill">Integração de Dados</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ─── SEGMENTS ─── -->
-<section class="section-pad segments-section">
-  <div class="container">
-    <div class="section-header center reveal">
-      <div class="tag"><span class="tag-dot"></span>Segmentos</div>
-      <h2>Segmentos com alto potencial de automação</h2>
-      <p>Atuamos em diferentes setores, entregando soluções personalizadas para cada realidade.</p>
-    </div>
-    <div class="carousel-wrap reveal">
-      <div class="carousel-track" id="carouselTrack">
-        <div class="slide">
-          <div class="slide-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40" loading="lazy" alt="Escritórios Contábeis"></div>
-          <div class="slide-text">
-            <div class="tag"><span class="tag-dot"></span>01 / 06</div>
-            <h3>Escritórios Contábeis</h3>
-            <p>Automação de importação de notas fiscais, geração de relatórios, criação e edição de documentos, conciliações e integrações entre diferentes sistemas contábeis.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4" loading="lazy" alt="Comércio e Varejo"></div>
-          <div class="slide-text">
-            <div class="tag"><span class="tag-dot"></span>02 / 06</div>
-            <h3>Comércio e Varejo</h3>
-            <p>Robôs que geram relatórios de vendas automaticamente, controle de estoque, contato ao cliente e integram plataformas de e-commerce com ERPs.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc" loading="lazy" alt="Indústria"></div>
-          <div class="slide-text">
-            <div class="tag"><span class="tag-dot"></span>03 / 06</div>
-            <h3>Indústria</h3>
-            <p>Automação de controle de produção, atualização de planilhas de pedidos, integração de sistemas e geração automática de indicadores operacionais.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef" loading="lazy" alt="Clínicas e Consultórios"></div>
-          <div class="slide-text">
-            <div class="tag"><span class="tag-dot"></span>04 / 06</div>
-            <h3>Clínicas e Consultórios</h3>
-            <p>Automação de confirmação de consultas, organização de agendas, envio automático de mensagens e geração de relatórios administrativos.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://images.unsplash.com/photo-1612178991541-b48cc8e92a4d" loading="lazy" alt="Instituições Financeiras"></div>
-          <div class="slide-text">
-            <div class="tag"><span class="tag-dot"></span>05 / 06</div>
-            <h3>Instituições Financeiras</h3>
-            <p>Automação de análise de dados, geração de indicadores, insights para tomadas de decisões e execução de tarefas operacionais repetitivas.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa" loading="lazy" alt="Imobiliárias"></div>
-          <div class="slide-text">
-            <div class="tag"><span class="tag-dot"></span>06 / 06</div>
-            <h3>Imobiliárias</h3>
-            <p>Automação de envio de propostas, atualização de anúncios em portais, organização de leads de clientes e geração automática de relatórios e documentos.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="carousel-controls">
-      <button class="carousel-btn" onclick="prevSlide()" aria-label="Anterior">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      </button>
-      <div class="carousel-dots" id="dots"></div>
-      <button class="carousel-btn" onclick="nextSlide()" aria-label="Próximo">
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ─── AUTOMATION ANALYZER ─── -->
-<section class="section-pad analyzer-section">
-  <div class="analyzer-bg"></div>
-  <div class="container">
-    <div class="section-header center reveal">
-      <div class="tag"><span class="tag-dot"></span>Análise de Processo</div>
-      <h2>Existe um processo repetitivo na sua empresa?</h2>
-      <p>Descreva uma tarefa manual que sua equipe realiza e descubra se ela pode ser automatizada.</p>
-    </div>
-    <div class="analyzer-card reveal">
-      <div class="field-group">
-        <label class="field-label">Descreva o processo</label>
-        <textarea id="automationInput" rows="4" placeholder="Exemplo: copiar dados de um sistema para uma planilha todos os dias..."></textarea>
-      </div>
-      <button onclick="analisarAutomacao()" class="btn-primary" style="width:100%;justify-content:center">
-        Analisar possibilidade de automação
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ─── SIMULATOR ─── -->
-<section id="simulador" class="section-pad sim-section">
-  <div class="container">
-    <div class="section-header center reveal">
-      <div class="tag"><span class="tag-dot"></span>Calculadora de ROI</div>
-      <h2>Quanto sua empresa pode economizar?</h2>
-      <p>Simule quanto tempo e dinheiro podem ser economizados automatizando processos repetitivos.</p>
-    </div>
-    <div class="sim-card reveal">
-      <div class="inputs-row">
-        <div class="field-group">
-          <label class="field-label">Horas por semana no processo</label>
-          <input id="horas" type="number" placeholder="Ex: 20">
-        </div>
-        <div class="field-group">
-          <label class="field-label">Custo/hora do colaborador (R$)</label>
-          <input id="custo" type="number" placeholder="Ex: 25">
-        </div>
-      </div>
-      <button onclick="calcularEconomia()" class="btn-primary" style="width:100%;justify-content:center">
-        Calcular economia anual
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-      <div class="sim-result" id="simResult">
-        <span class="sim-number" id="simNumber">R$ 0</span>
-        <span class="sim-sublabel">Economia anual estimada automatizando esse processo</span>
-        <div class="bar-chart" id="barChart"></div>
-        <div class="sim-cta">
-          <a href="https://wa.me/5532984625542" target="_blank" class="btn-whatsapp">
-            <svg viewBox="0 0 24 24"><use href="#ic-whatsapp"/></svg>
-            Conversar sobre esse processo
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── CONTACT ─── -->
-<section id="contato" class="section-pad contact-section">
-  <div class="container">
-    <div class="reveal">
-      <div class="tag" style="justify-content:center;display:flex"><span class="tag-dot"></span>Diagnóstico Gratuito</div>
-    </div>
-    <h2 class="reveal" style="margin-bottom:16px;text-align:center">Descubra o que pode ser automatizado na sua empresa</h2>
-    <p class="reveal" style="text-align:center;margin-bottom:40px">Solicite um diagnóstico gratuito e sem compromisso com nossa equipe.</p>
-    <div class="contact-buttons reveal">
-      <a href="https://wa.me/5532984625542" target="_blank" class="btn-whatsapp">
-        <svg viewBox="0 0 24 24"><use href="#ic-whatsapp"/></svg>
-        WhatsApp
-      </a>
-      <a href="https://linkedin.com/in/pedro-corrêdo-a1412b254" target="_blank" class="btn-linkedin">
-        <svg viewBox="0 0 24 24"><use href="#ic-linkedin"/></svg>
-        LinkedIn
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FOOTER ─── -->
-<footer>
-  © 2026 FlowAutomate — Automação Inteligente
-</footer>
-
-<!-- ─── SCROLL TOP ─── -->
-<button id="topBtn" onclick="scrollTopPage()" aria-label="Voltar ao topo">↑</button>
-
-<!-- ─── RESULT MODAL ─── -->
-<div class="modal-overlay" id="resultModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 id="modalTitle"></h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
-    <div id="modalBody"></div>
-  </div>
-</div>
-
-<!-- ─── VIDEO MODAL ─── -->
-<div class="video-modal" id="videoModal" onclick="handleVideoModalClick(event)">
-  <div class="video-modal-inner">
-    <button class="video-close" onclick="closeVideo()">✕</button>
-    <video id="videoPlayer" controls autoplay>
-      <source id="videoSource" src="">
-    </video>
-  </div>
-</div>
+<a class="wa-float" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flow%20Automate%20e%20quero%20uma%20proposta." target="_blank" rel="noopener">WhatsApp →</a>
 
 <script>
-/* ── NAV SCROLL ── */
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 20);
-  const topBtn = document.getElementById('topBtn');
-  topBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
-});
-
-/* ── MOBILE MENU ── */
-document.getElementById('menuBtn').addEventListener('click', () => {
-  document.getElementById('mobileMenu').classList.toggle('open');
-});
-function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
-
-/* ── SCROLL UTILS ── */
-function scrollNext() { document.getElementById('servicos').scrollIntoView({behavior:'smooth'}); }
-function scrollTopPage() { window.scrollTo({top:0,behavior:'smooth'}); }
-
-/* ── REVEAL ON SCROLL ── */
-const revealEls = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
-}, {threshold: 0.1, rootMargin: '0px 0px -60px 0px'});
-revealEls.forEach(el => revealObs.observe(el));
-
-/* ── PARTICLES ── */
-(function(){
-  const canvas = document.getElementById('particles');
-  if(window.innerWidth < 768) return;
-  const ctx = canvas.getContext('2d');
-  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-  resize(); window.addEventListener('resize', resize);
-  const pts = Array.from({length:40}, () => ({
-    x: Math.random()*canvas.width, y: Math.random()*canvas.height,
-    vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4
-  }));
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    pts.forEach(p => {
-      p.x+=p.vx; p.y+=p.vy;
-      if(p.x<0||p.x>canvas.width) p.vx*=-1;
-      if(p.y<0||p.y>canvas.height) p.vy*=-1;
-      ctx.beginPath(); ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
-      ctx.fillStyle='rgba(34,211,238,0.4)'; ctx.fill();
-    });
-    for(let a=0;a<pts.length;a++) for(let b=a+1;b<pts.length;b++){
-      const dx=pts[a].x-pts[b].x, dy=pts[a].y-pts[b].y, d=Math.sqrt(dx*dx+dy*dy);
-      if(d<100){ ctx.strokeStyle=`rgba(34,211,238,${0.12*(1-d/100)})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(pts[a].x,pts[a].y); ctx.lineTo(pts[b].x,pts[b].y); ctx.stroke(); }
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-/* ── CAROUSEL ── */
-let ci = 0;
-const slides = document.querySelectorAll('.slide');
-const track = document.getElementById('carouselTrack');
-const dotsWrap = document.getElementById('dots');
-
-slides.forEach((_,i) => {
-  const d = document.createElement('div');
-  d.className = 'dot' + (i===0?' active':'');
-  d.onclick = () => { ci=i; updateCarousel(); };
-  dotsWrap.appendChild(d);
-});
-
-function updateCarousel(){
-  ci = (ci + slides.length) % slides.length;
-  track.style.transform = `translateX(-${ci*100}%)`;
-  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===ci));
+const WA='5532984872616';
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+/* marquee */
+const words=['Sites','E-commerce','Landing Pages','Automação','Chatbots','Inteligência Artificial','Dados','WhatsApp'];
+const seq=words.map(w=>'<span>'+w+' ✦</span>').join('');
+document.getElementById('mtrack').innerHTML=seq+seq+seq+seq;
+/* carousel */
+const car=document.getElementById('carousel');
+document.getElementById('next').onclick=()=>car.scrollBy({left:540,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>car.scrollBy({left:-540,behavior:'smooth'});
+let down=false,sx=0,sl=0;
+car.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=car.scrollLeft;car.setPointerCapture(e.pointerId)});
+car.addEventListener('pointermove',e=>{if(down)car.scrollLeft=sl-(e.clientX-sx)});
+car.addEventListener('pointerup',()=>down=false);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('year').textContent=new Date().getFullYear();
+const header=document.querySelector('header');
+const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const burger=document.getElementById('burger'),mainNav=document.getElementById('mainNav');
+burger.onclick=()=>{const open=mainNav.classList.toggle('open');burger.textContent=open?'×':'☰';burger.setAttribute('aria-expanded',open);header.classList.add('scrolled');};
+mainNav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mainNav.classList.remove('open');burger.textContent='☰';});
+/* chatbot */
+const QA=[
+ {q:'O que vocês fazem?',a:'Criamos sites, e-commerce e landing pages, automatizamos processos e tarefas repetitivas e desenvolvemos soluções de inteligência artificial e chatbots para empresas. Tudo para atrair clientes, vender pelo WhatsApp e ganhar tempo.'},
+ {q:'Quanto custa?',a:'Depende do que sua empresa precisa: um site, uma automação e um chatbot têm escopos diferentes. Analisamos seu caso e passamos uma proposta sob medida, com prazo e investimento claros, sem compromisso.'},
+ {q:'Qual o prazo?',a:'O prazo é definido na proposta, de acordo com o escopo. Você acompanha cada etapa e aprova antes de ir ao ar, sem surpresa no caminho.'},
+ {q:'Vocês atendem minha cidade?',a:'Atendemos em Muriaé-MG e online para qualquer lugar. Todo o processo pode ser feito pelo WhatsApp, com validação em cada etapa.'},
+ {q:'Quero vender pelo WhatsApp',a:'Perfeito, é uma das nossas especialidades: site ou landing page com botão de WhatsApp, chatbot para responder e qualificar, e automação para organizar os pedidos e contatos.'},
+ {q:'Dá para automatizar minha empresa?',a:'Na maioria dos casos, sim. Planilhas, relatórios, documentos, cadastros e integrações entre sistemas são os candidatos clássicos. Conte qual tarefa mais toma tempo da sua equipe que avaliamos.'}
+];
+const chat=document.getElementById('chat'),body=document.getElementById('chatBody'),chips=document.getElementById('chips');
+let started=false;
+function msg(text,me){
+  const d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.innerHTML=text;
+  body.appendChild(d);body.scrollTop=body.scrollHeight;return d;
 }
-function nextSlide(){ ci++; updateCarousel(); }
-function prevSlide(){ ci--; updateCarousel(); }
-setInterval(nextSlide, 9000);
-
-let tx=0, ty=0;
-const cw = document.querySelector('.carousel-wrap');
-cw.addEventListener('touchstart', e => { tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
-cw.addEventListener('touchend', e => {
-  const dx=tx-e.changedTouches[0].clientX, dy=Math.abs(ty-e.changedTouches[0].clientY);
-  if(Math.abs(dx)>40&&dy<40){ dx>0?nextSlide():prevSlide(); }
-}, {passive:true});
-
-/* ── MODAL ── */
-function showModal(title, content){
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = content;
-  document.getElementById('resultModal').style.display = 'flex';
+function showChips(){
+  chips.innerHTML='';
+  QA.forEach(item=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=item.q;
+    b.onclick=()=>{msg(item.q,true);chips.innerHTML='';
+      const t=msg('Digitando…');
+      setTimeout(()=>{t.innerHTML=item.a;body.scrollTop=body.scrollHeight;showChips();cta();},650);};
+    chips.appendChild(b);
+  });
 }
-function closeModal(){ document.getElementById('resultModal').style.display = 'none'; }
-document.getElementById('resultModal').addEventListener('click', e => { if(e.target===document.getElementById('resultModal')) closeModal(); });
-
-/* ── AUTOMATION ANALYZER ── */
-function analisarAutomacao(){
-  const texto = document.getElementById('automationInput').value.toLowerCase().trim();
-  if(!texto) return;
-
-  showModal('Analisando processo...', `
-    <div style="text-align:center;padding:16px 0">
-      <div class="ai-dots"><span></span><span></span><span></span></div>
-      <p style="color:var(--text-muted);font-size:.9rem">IA analisando seu processo...</p>
-      <div class="progress-track"><div class="progress-bar"></div></div>
-    </div>
-  `);
-
-  const banks = {
-    planilha: [
-      'Processos que envolvem planilhas podem ser automatizados facilmente com robôs que leem, tratam e atualizam dados automaticamente.',
-      'Quando há manipulação frequente de planilhas ou Excel, geralmente é possível automatizar a coleta, preenchimento e consolidação dessas informações.',
-      'Esse tipo de tarefa com planilhas normalmente é um excelente candidato para automação com RPA.'
-    ],
-    digitacao: [
-      'Tarefas de copiar e colar informações entre sistemas estão entre os cenários mais clássicos de automação com RPA.',
-      'Quando existe digitação repetitiva ou transferência manual de dados, robôs podem executar essa atividade automaticamente.',
-      'Processos que exigem copiar informações entre sistemas costumam ter alto potencial de automação.'
-    ],
-    relatorio: [
-      'Relatórios periódicos podem ser gerados automaticamente conectando sistemas e organizando os dados em dashboards.',
-      'Com automação, relatórios podem ser criados e enviados automaticamente em horários programados.',
-      'Robôs podem coletar dados de diferentes sistemas e gerar relatórios automaticamente em planilhas ou painéis.'
-    ],
-    mensagem: [
-      'Envio automático de mensagens é um dos cenários mais comuns de automação. Robôs podem disparar comunicações para clientes de forma programada.',
-      'Robôs podem disparar mensagens em massa ou individuais com base em regras ou eventos do sistema.',
-      'É possível automatizar o envio de mensagens para clientes, equipes ou fornecedores de forma totalmente automática.'
-    ],
-    generico: [
-      'Esse processo parece ter potencial de automação. Uma análise mais detalhada pode identificar oportunidades.',
-      'Muitas tarefas operacionais podem ser automatizadas com robôs de software. Vale avaliar esse processo com mais profundidade.',
-      'Processos repetitivos ou baseados em regras costumam ser bons candidatos para automação.'
-    ]
-  };
-  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
-
-  let resposta;
-  if(/planilha|excel|spreadsheet|dados|tabela/.test(texto)) resposta = pick(banks.planilha);
-  else if(/copiar|colar|digitar|transcrever|preencher|lançar/.test(texto)) resposta = pick(banks.digitacao);
-  else if(/relat[oó]rio|indicador|dashboard/.test(texto)) resposta = pick(banks.relatorio);
-  else if(/mensagem|whatsapp|email|e-mail|enviar|disparo|campanha|notifica/.test(texto)) resposta = pick(banks.mensagem);
-  else resposta = pick(banks.generico);
-
-  setTimeout(() => {
-    showModal('Resultado da análise', `
-      <p style="color:var(--text-muted);font-size:.97rem;line-height:1.8;margin-bottom:28px">${resposta}</p>
-      <a href="https://wa.me/5532984625542" target="_blank" class="btn-whatsapp" style="width:100%;justify-content:center">
-        <svg width="18" height="18" viewBox="0 0 24 24"><use href="#ic-whatsapp"/></svg>
-        Conversar sobre automatizar esse processo
-      </a>
-    `);
-  }, 2200);
+function cta(){
+  if(body.querySelector('.cta-msg'))return;
+  const d=msg('Quer que eu já te passe para o atendimento no WhatsApp, com sua dúvida pronta? <a target="_blank" rel="noopener" href="'+waLink('Olá! Vim pelo site da Flow Automate e quero uma proposta.')+'">Chamar no WhatsApp →</a>');
+  d.classList.add('cta-msg');
 }
-
-/* ── SIMULATOR ── */
-function calcularEconomia(){
-  const horas = parseFloat(document.getElementById('horas').value);
-  const custo = parseFloat(document.getElementById('custo').value);
-  if(!horas || !custo || horas<=0 || custo<=0) return;
-
-  const anual = Math.round(horas * custo * 52);
-
-  const result = document.getElementById('simResult');
-  result.style.display = 'block';
-  result.scrollIntoView({behavior:'smooth', block:'nearest'});
-
-  const numEl = document.getElementById('simNumber');
-  let curr = 0;
-  const step = anual / 60;
-  const iv = setInterval(() => {
-    curr = Math.min(curr + step, anual);
-    numEl.textContent = 'R$ ' + Math.round(curr).toLocaleString('pt-BR');
-    if(curr >= anual) clearInterval(iv);
-  }, 20);
-
-  const chart = document.getElementById('barChart');
-  chart.innerHTML = '';
-  for(let i=0;i<12;i++){
-    const bar = document.createElement('div');
-    bar.className = 'bar';
-    const pct = 40 + Math.sin(i*0.6)*20 + i*2;
-    chart.appendChild(bar);
-    setTimeout(() => { bar.style.height = pct+'%'; bar.style.opacity = '1'; }, i*60 + 200);
-  }
-}
-
-/* ── VIDEO ── */
-function openVideo(src){
-  document.getElementById('videoSource').src = src;
-  document.getElementById('videoPlayer').load();
-  document.getElementById('videoModal').style.display = 'flex';
-}
-function closeVideo(){
-  document.getElementById('videoPlayer').pause();
-  document.getElementById('videoModal').style.display = 'none';
-}
-function handleVideoModalClick(e){ if(e.target===document.getElementById('videoModal')) closeVideo(); }
+document.getElementById('chatBtn').onclick=()=>{
+  chat.classList.toggle('open');
+  if(!started){started=true;
+    msg('Olá! Aqui é o assistente da <strong>Flow Automate</strong>. Posso responder suas dúvidas sobre sites, automação e IA. Toque em uma pergunta:');
+    showChips();}
+};
+document.getElementById('chatX').onclick=()=>chat.classList.remove('open');
 </script>
 </body>
 </html>
