@@ -215,6 +215,16 @@ section{padding:110px 0}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* revisão mobile */
+header{box-shadow:none;border-bottom:1px solid #eef2f7}
+.hero-side{margin-top:8px}
+@media(max-width:700px){
+ .hero{padding-top:118px}
+ .logo-anim{margin-top:38px;max-width:100%}
+ .wa-float,.chat-btn{padding:13px 18px;font-size:.88rem}
+ body{padding-bottom:0}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -240,16 +250,10 @@ section{padding:110px 0}
       <div class="logo-anim" aria-label="Flow Automate"><svg viewBox="0 0 520 190"><g class="pulse"><path class="p1" d="M30 42 C180 105 340 8 490 52" stroke="#0ea5e9" stroke-width="12"/><path class="p2" d="M30 95 C180 158 340 60 490 104" stroke="#2563eb" stroke-width="12"/><path class="p3" d="M30 148 C180 205 340 112 490 156" stroke="#6366f1" stroke-width="12"/><circle class="c1" cx="30" cy="42" r="13" fill="#0ea5e9"/><circle class="c2" cx="30" cy="95" r="13" fill="#2563eb"/><circle class="c3" cx="30" cy="148" r="13" fill="#6366f1"/></g></svg></div>
     </div>
     <aside class="hero-side">
-      <svg viewBox="0 0 320 190" style="width:190px;max-width:100%;display:block;margin-bottom:24px" aria-label="Flow Automate"><path d="M18 42 C110 92 210 18 292 52" fill="none" stroke="#22d3ee" stroke-width="13" stroke-linecap="round"/><path d="M18 92 C110 140 210 66 292 100" fill="none" stroke="#60a5fa" stroke-width="13" stroke-linecap="round"/><path d="M18 142 C110 188 210 114 292 148" fill="none" stroke="#818cf8" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="42" r="14" fill="#22d3ee"/><circle cx="18" cy="92" r="14" fill="#60a5fa"/><circle cx="18" cy="142" r="14" fill="#818cf8"/></svg>
       <span class="mono">Flow Automate</span>
       <p>Estúdio de tecnologia de Muriaé. Experiência de 7 anos em instituição financeira, com processos, automação e dados aplicados a empresas reais.</p>
     </aside>
   </div>
-  <svg class="flowlines" viewBox="0 0 1200 190" aria-hidden="true">
-    <path d="M0,60 C300,150 700,10 1200,80" stroke="#22d3ee" stroke-width="7"/>
-    <path d="M0,105 C320,185 720,45 1200,120" stroke="#60a5fa" stroke-width="7"/>
-    <path d="M0,150 C340,215 740,85 1200,160" stroke="#818cf8" stroke-width="7"/>
-  </svg>
 </div></div>
 
 <div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
