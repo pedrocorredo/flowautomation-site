@@ -193,6 +193,28 @@ footer{background:#ffffff;color:var(--ink);border-top:1px solid var(--line);padd
   .wa-float{padding:13px 15px}
   .chat-btn{padding:13px 15px}
 }
+
+/* minimalista v2 */
+body{background:#fff}
+.hero{background:#fff;padding-top:150px}
+.hero-sub{font-size:1.08rem;color:#5b6b82}
+.btn{border-radius:999px;padding:16px 28px;box-shadow:none}
+.btn-wa{background:#16a34a}
+.btn-ghost{border:1px solid #cbd5e1;background:#fff}
+.card{border:1px solid #e2e8f0!important;background:#fff!important;box-shadow:none;border-radius:28px}
+.card.dark,.card.cy{background:#f8fbff!important}
+.marquee{background:#fff;color:#64748b;border-top:1px solid #eef2f7;border-bottom:1px solid #eef2f7;transform:none;margin-top:36px}
+section{padding:110px 0}
+.logo-anim{margin-top:54px;max-width:520px}
+.logo-anim svg{width:100%;height:auto;display:block;overflow:visible}
+.logo-anim path{fill:none;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 3.2s ease forwards}
+.logo-anim .p2{animation-delay:.35s}.logo-anim .p3{animation-delay:.7s}
+.logo-anim circle{opacity:0;animation:pop .5s ease forwards}
+.logo-anim .c2{animation-delay:.35s}.logo-anim .c3{animation-delay:.7s}
+.logo-anim .pulse{animation:floaty 5s ease-in-out 3.4s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -215,6 +237,7 @@ footer{background:#ffffff;color:var(--ink);border-top:1px solid var(--line);padd
         <a class="btn btn-wa" href="https://wa.me/5532984872616?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flow%20Automate%20e%20quero%20uma%20proposta." target="_blank" rel="noopener">Pedir uma proposta →</a>
         <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
       </div>
+      <div class="logo-anim" aria-label="Flow Automate"><svg viewBox="0 0 520 190"><g class="pulse"><path class="p1" d="M30 42 C180 105 340 8 490 52" stroke="#0ea5e9" stroke-width="12"/><path class="p2" d="M30 95 C180 158 340 60 490 104" stroke="#2563eb" stroke-width="12"/><path class="p3" d="M30 148 C180 205 340 112 490 156" stroke="#6366f1" stroke-width="12"/><circle class="c1" cx="30" cy="42" r="13" fill="#0ea5e9"/><circle class="c2" cx="30" cy="95" r="13" fill="#2563eb"/><circle class="c3" cx="30" cy="148" r="13" fill="#6366f1"/></g></svg></div>
     </div>
     <aside class="hero-side">
       <svg viewBox="0 0 320 190" style="width:190px;max-width:100%;display:block;margin-bottom:24px" aria-label="Flow Automate"><path d="M18 42 C110 92 210 18 292 52" fill="none" stroke="#22d3ee" stroke-width="13" stroke-linecap="round"/><path d="M18 92 C110 140 210 66 292 100" fill="none" stroke="#60a5fa" stroke-width="13" stroke-linecap="round"/><path d="M18 142 C110 188 210 114 292 148" fill="none" stroke="#818cf8" stroke-width="13" stroke-linecap="round"/><circle cx="18" cy="42" r="14" fill="#22d3ee"/><circle cx="18" cy="92" r="14" fill="#60a5fa"/><circle cx="18" cy="142" r="14" fill="#818cf8"/></svg>
